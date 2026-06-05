@@ -1,0 +1,20 @@
+version: "2"
+
+services:
+  nginx:
+    build: .
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - THEME_COLOR=#517da2
+      - LOGO_FILE=https://paygear.ir/index_files/pay-logo-1.png
+      - ACCOUNT_URL=https://api.raad.cloud/users
+      - PRODUCT_URL=https://api.raad.cloud/products
+      - FILEMANAGER_URL=https://api.raad.cloud/files
+      - SEARCH_URL=https://api.raad.cloud/search
+      - PAYMENT_URL=https://api.raad.cloud/payment
+      - API_KEY=598ed92d3a4d0e000138b063db918de0bd1a40c073ce8ff4c150aa47
+    command: "nginx"
+    ports:
+      - 81:80
+
